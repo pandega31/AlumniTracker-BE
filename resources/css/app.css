@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--navy: #1b2a4a;
+		--terra: #c4614a;
+		--gold: #d4a853;
+		--cream: #f5f0e8;
+		--cream2: #ede7d9;
+		--white: #ffffff;
+		--muted: #6b7280;
+		--green: #059669;
+		--blue: #2563eb;
+		--border: #e5e7eb;
+	}
+
+	html {
+		font-family: "DM Sans", "Segoe UI", sans-serif;
+	}
+
+	body {
+		color: var(--navy);
+		background: var(--cream);
+		min-height: 100vh;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: "DM Serif Display", serif;
+		letter-spacing: -0.01em;
+	}
+
+	input,
+	textarea,
+	select {
+		border-color: var(--border);
+		background: var(--cream);
+		color: var(--navy);
+	}
+
+	input:focus,
+	textarea:focus,
+	select:focus {
+		border-color: var(--terra);
+		background: var(--white);
+		box-shadow: 0 0 0 3px rgba(196, 97, 74, 0.16);
+	}
+}
+
+@layer components {
+	.app-shell {
+		@apply relative min-h-screen;
+	}
+
+	.page-wrap {
+		@apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+	}
+
+	.surface-card {
+		@apply rounded-[14px] border border-[var(--border)] bg-[var(--white)] shadow-[0_2px_12px_rgba(27,42,74,0.07)];
+	}
+
+	.feature-tile {
+		@apply rounded-[14px] border border-[var(--border)] bg-[var(--white)] p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md;
+	}
+
+	.feature-tile:hover {
+		border-color: rgba(196, 97, 74, 0.3);
+	}
+
+	.pill-label {
+		@apply inline-flex rounded-full border border-[rgba(196,97,74,0.18)] bg-[rgba(196,97,74,0.08)] px-3 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-[var(--terra)];
+	}
+
+	.btn-brand {
+		@apply inline-flex items-center justify-center rounded-[9px] bg-[var(--terra)] px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-95;
+	}
+
+	.btn-soft {
+		@apply inline-flex items-center justify-center rounded-[9px] border border-[var(--border)] bg-[var(--cream2)] px-5 py-2.5 text-sm font-semibold text-[var(--navy)] transition hover:bg-[var(--white)];
+	}
+
+	.hero-orb {
+		@apply absolute rounded-full blur-3xl;
+	}
+
+	.hero-grid {
+		background-image: linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+		background-size: 36px 36px;
+	}
+
+	.sidebar {
+		@apply fixed inset-y-0 left-0 z-50 hidden w-[220px] flex-col border-r border-[var(--border)] bg-[var(--white)] shadow-[0_8px_30px_-24px_rgba(27,42,74,0.4)] lg:flex;
+	}
+
+	.sb-logo {
+		@apply block border-b border-[var(--border)] px-5 py-5 text-[1.15rem] font-semibold text-[var(--navy)] no-underline;
+		font-family: "DM Serif Display", serif;
+	}
+
+	.sb-user {
+		@apply flex items-center gap-3 border-b border-[var(--border)] px-5 py-4;
+	}
+
+	.sb-av {
+		@apply flex h-9 w-9 items-center justify-center rounded-[10px] bg-[var(--terra)] text-[0.8rem] font-extrabold text-white;
+	}
+
+	.sb-av--navy {
+		background: var(--navy);
+	}
+
+	.sb-uname {
+		@apply text-[0.82rem] font-bold text-[var(--navy)];
+	}
+
+	.sb-urole {
+		@apply text-[0.68rem] text-[var(--muted)];
+	}
+
+	.sidebar-nav {
+		@apply flex-1 space-y-1 px-3 py-3;
+	}
+
+	.nav-item {
+		@apply flex items-center gap-2 rounded-[8px] border-l-[3px] border-l-transparent px-3 py-2 text-[0.82rem] font-medium text-[var(--muted)] no-underline transition;
+	}
+
+	.nav-item:hover {
+		background: var(--cream);
+		color: var(--navy);
+	}
+
+	.nav-item.active {
+		background: rgba(196, 97, 74, 0.08);
+		color: var(--terra);
+		border-left-color: var(--terra);
+		font-weight: 700;
+	}
+
+	.sidebar-footer {
+		@apply border-t border-[var(--border)] p-4;
+	}
+
+	.topbar {
+		@apply fixed left-0 right-0 top-0 z-40 flex h-[54px] items-center justify-between border-b border-[var(--border)] bg-[var(--white)] px-4 shadow-[0_1px_0_rgba(27,42,74,0.03)] sm:px-6;
+	}
+
+	@screen lg {
+		.topbar {
+			left: 220px;
+		}
+
+		.main-content {
+			margin-left: 220px;
+			padding-top: 54px;
+		}
+	}
+
+	.main-content {
+		min-height: 100vh;
+		padding-top: 54px;
+	}
+
+	.topbar-icon {
+		@apply flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--border)] bg-[var(--cream)] text-sm no-underline;
+	}
+
+	.topbar-mobile-toggle {
+		@apply flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--border)] bg-[var(--cream)] text-sm font-extrabold text-[var(--navy)] lg:hidden;
+	}
+
+	.user-avatar {
+		@apply flex h-8 w-8 items-center justify-center rounded-[10px] bg-[var(--terra)] text-[0.75rem] font-extrabold text-white;
+	}
+}
